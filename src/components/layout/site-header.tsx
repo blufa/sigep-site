@@ -54,11 +54,8 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
       <div className="bg-primary-500 text-white text-[13px]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-[7px]">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-3 w-6 flex-none">
-              <span className="flex-1 bg-flag-red-500" />
-              <span className="flex-1 bg-accent-yellow-500" />
-              <span className="flex-1 bg-accent-green-500" />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/armoiries-guinee.png" alt="" className="h-8 w-auto flex-none" />
             <span className="font-semibold tracking-wide">République de Guinée</span>
             <span className="opacity-85">Travail · Justice · Solidarité</span>
           </div>
@@ -68,17 +65,9 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
 
       <div className="border-b border-surface-border">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5">
-          <Link href="/" className="flex min-w-0 items-center gap-3 text-primary-500 no-underline">
-            <span className="relative grid h-12 w-12 flex-none place-items-center overflow-hidden rounded-lg bg-primary-500 font-serif text-[15px] font-bold tracking-wide text-accent-yellow-500">
-              SN
-              <span className="absolute inset-x-0 bottom-0 h-1 bg-accent-green-500" />
-            </span>
-            <span className="flex min-w-0 flex-col">
-              <span className="font-serif text-[22px] font-bold leading-tight tracking-wide">SNIESM</span>
-              <span className="max-w-[300px] text-[12.5px] leading-tight text-ink-700">
-                Service National des Infrastructures, Équipements Scolaires et Maintenance
-              </span>
-            </span>
+          <Link href="/" className="flex min-w-0 flex-none items-center text-primary-500 no-underline">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/sniesm-main.svg" alt="SNIESM — Service National des Infrastructures, Équipements Scolaires et Maintenance" className="h-12 w-auto" />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">

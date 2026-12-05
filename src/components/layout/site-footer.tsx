@@ -39,8 +39,8 @@ export function SiteFooter({ ministryName }: { ministryName: string | null }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 pb-10" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
         <div className="flex flex-col gap-3.5">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-lg bg-white font-serif text-sm font-bold text-primary-500">SN</span>
-            <span className="font-serif text-xl font-bold text-white">SNIESM</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/sniesm-white.svg" alt="SNIESM" className="h-9 w-auto" />
           </div>
           <p className="m-0 text-[14.5px] leading-relaxed text-white">
             Service National des Infrastructures, Équipements Scolaires et Maintenance
