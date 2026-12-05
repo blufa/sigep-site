@@ -5,6 +5,7 @@ import {
   MediaItem,
   OrgUnit,
   Organization,
+  PageKey,
   Partner,
   Project,
   SiteDocument,
@@ -45,7 +46,7 @@ export function listAttributions(): Promise<Attribution[]> {
   return getJson<Attribution[]>("/public/content/attributions");
 }
 
-export async function getSitePage(pageKey: string): Promise<SitePage | null> {
+export async function getSitePage(pageKey: PageKey): Promise<SitePage | null> {
   const res = await fetch(`${BASE_URL}/public/content/pages/${pageKey}`, { next: { revalidate: REVALIDATE_SECONDS } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Échec de la requête pages/${pageKey} (${res.status})`);

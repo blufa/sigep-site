@@ -19,8 +19,19 @@ export interface Attribution {
   sortOrder: number;
 }
 
+export type PageKey =
+  | "ACCUEIL_QUI_SOMMES_NOUS"
+  | "ACCUEIL_MESSAGE_DIRECTEUR"
+  | "A_PROPOS_HISTORIQUE"
+  | "A_PROPOS_VISION_MISSION"
+  | "A_PROPOS_MESSAGE_DIRECTEUR"
+  | "INFRASTRUCTURES_INTRO"
+  | "EQUIPEMENTS_INTRO"
+  | "MAINTENANCE_INTRO"
+  | "CONTACT_INFOS";
+
 export interface SitePage {
-  pageKey: string;
+  pageKey: PageKey;
   body: string;
 }
 
