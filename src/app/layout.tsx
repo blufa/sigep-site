@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Toaster } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { getOrganization } from "@/lib/api/public";
@@ -24,6 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader ministryName={ministryName} />
         <main>{children}</main>
         <SiteFooter ministryName={ministryName} />
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

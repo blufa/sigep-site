@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 interface NavChild {
@@ -48,6 +49,10 @@ const NAV: NavItem[] = [
 export function SiteHeader({ ministryName }: { ministryName: string | null }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isItemActive = (item: NavItem) =>
+    item.href === pathname || (item.children?.some((c) => c.href === pathname) ?? false);
 
   return (
     <header className="sticky top-0 z-50 bg-white">
@@ -71,43 +76,55 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
-            {NAV.map((item) => (
-              <div
-                key={item.label}
-                className="relative"
-                onMouseEnter={() => item.children && setOpenMenu(item.label)}
-                onMouseLeave={() => setOpenMenu(null)}
-              >
-                {item.children ? (
-                  <button
-                    type="button"
-                    className="flex items-center gap-1.5 rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink-600 hover:bg-surface-50"
-                  >
-                    {item.label} <ChevronDown className="h-3 w-3 opacity-70" />
-                  </button>
-                ) : (
-                  <Link href={item.href!} className="block rounded-md px-3 py-2.5 text-[15px] font-semibold text-ink-600 no-underline hover:bg-surface-50">
-                    {item.label}
-                  </Link>
-                )}
-                {item.children && openMenu === item.label ? (
-                  <div className="absolute left-0 top-full z-[60] pt-2">
-                    <div className="min-w-[280px] rounded-xl border border-surface-border bg-white p-2 shadow-lg">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block rounded-md px-3 py-2.5 text-primary-500 no-underline hover:bg-surface-50"
-                        >
-                          <span className="block text-[15px] font-semibold text-primary-500">{child.label}</span>
-                          <span className="mt-0.5 block text-[13px] text-ink-800">{child.desc}</span>
-                        </Link>
-                      ))}
+            {NAV.map((item) => {
+              const active = isItemActive(item);
+              return (
+                <div
+                  key={item.label}
+                  className="relative"
+                  onMouseEnter={() => item.children && setOpenMenu(item.label)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  {item.children ? (
+                    <button
+                      type="button"
+                      className={`flex items-center gap-1.5 rounded-md px-3 py-2.5 text-[15px] font-semibold hover:bg-surface-50 ${
+                        active ? "text-primary-500 shadow-[inset_0_-2px_0_var(--color-accent-yellow-500)]" : "text-ink-600"
+                      }`}
+                    >
+                      {item.label} <ChevronDown className="h-3 w-3 opacity-70" />
+                    </button>
+                  ) : (
+                    <Link
+                      href={item.href!}
+                      className={`block rounded-md px-3 py-2.5 text-[15px] font-semibold no-underline hover:bg-surface-50 ${
+                        active ? "text-primary-500 shadow-[inset_0_-2px_0_var(--color-accent-yellow-500)]" : "text-ink-600"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                  {item.children && openMenu === item.label ? (
+                    <div className="absolute left-0 top-full z-[60] pt-2">
+                      <div className="min-w-[280px] rounded-xl border border-surface-border bg-white p-2 shadow-lg">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className={`block rounded-md px-3 py-2.5 no-underline hover:bg-surface-50 ${
+                              child.href === pathname ? "bg-primary-50" : ""
+                            }`}
+                          >
+                            <span className="block text-[15px] font-semibold text-primary-500">{child.label}</span>
+                            <span className="mt-0.5 block text-[13px] text-ink-800">{child.desc}</span>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ) : null}
-              </div>
-            ))}
+                  ) : null}
+                </div>
+              );
+            })}
             <Link
               href="/contact"
               className="ml-3 rounded-md bg-secondary-500 px-5 py-2.5 text-[15px] font-semibold text-white no-underline hover:bg-primary-500"
@@ -154,7 +171,9 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
                         key={child.href}
                         href={child.href}
                         onClick={() => setMobileOpen(false)}
-                        className="flex min-h-12 items-center rounded-md px-3 text-[17px] font-semibold text-ink-500 no-underline hover:bg-surface-50"
+                        className={`flex min-h-12 items-center rounded-md px-3 text-[17px] font-semibold no-underline hover:bg-surface-50 ${
+                          child.href === pathname ? "bg-primary-50 text-primary-500" : "text-ink-500"
+                        }`}
                       >
                         {child.label}
                       </Link>
@@ -165,7 +184,9 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
                     key={item.label}
                     href={item.href!}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-12 items-center rounded-md px-3 text-[17px] font-semibold text-ink-500 no-underline hover:bg-surface-50"
+                    className={`flex min-h-12 items-center rounded-md px-3 text-[17px] font-semibold no-underline hover:bg-surface-50 ${
+                      item.href === pathname ? "bg-primary-50 text-primary-500" : "text-ink-500"
+                    }`}
                   >
                     {item.label}
                   </Link>

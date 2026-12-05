@@ -33,6 +33,7 @@ export type PageKey =
 export interface SitePage {
   pageKey: PageKey;
   body: string;
+  imageAssetId: number | null;
 }
 
 export interface OrgUnit {

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ProjectCard } from "@/components/content/project-card";
+import { ArticleCard } from "@/components/content/article-card";
 import {
   contentAssetUrl,
   getSitePage,
@@ -10,18 +12,12 @@ import {
   listProjects,
   listTeamMembers,
 } from "@/lib/api/public";
-import { PROJECT_STATUS_LABELS, ProjectStatus } from "@/lib/types/content";
-
-const STATUS_STYLES: Record<ProjectStatus, string> = {
-  ACHEVE: "bg-accent-green-500/15 text-accent-green-500",
-  EN_COURS: "bg-accent-yellow-500/20 text-ink-600",
-  PROGRAMME: "bg-primary-50 text-primary-500",
-};
+import { STOCK_IMAGES } from "@/lib/stock-images";
 
 const DOMAINS = [
-  { label: "Infrastructures scolaires", href: "/infrastructures" },
-  { label: "Équipements scolaires", href: "/equipements" },
-  { label: "Maintenance", href: "/maintenance" },
+  { label: "Infrastructures scolaires", href: "/infrastructures", image: STOCK_IMAGES.domainInfrastructures },
+  { label: "Équipements scolaires", href: "/equipements", image: STOCK_IMAGES.domainEquipements },
+  { label: "Maintenance", href: "/maintenance", image: STOCK_IMAGES.domainMaintenance },
 ];
 
 export default async function HomePage() {
@@ -41,7 +37,15 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="relative bg-primary-500 text-white">
+      <section className="relative overflow-hidden bg-primary-500 text-white">
+        <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={STOCK_IMAGES.heroHome} alt="" className="h-full w-full object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(90deg, rgba(21,74,138,.96) 0%, rgba(21,74,138,.78) 55%, rgba(21,74,138,.35) 100%)" }}
+          />
+        </div>
         <div className="relative mx-auto max-w-7xl px-6 py-[clamp(72px,10vw,140px)]">
           <div className="flex items-center gap-2.5">
             <span className="h-[3px] w-8 bg-accent-yellow-500" />
@@ -66,18 +70,45 @@ export default async function HomePage() {
       </section>
 
       {quiSommesNous?.body ? (
-        <section className="mx-auto max-w-7xl px-6 py-[clamp(64px,8vw,112px)]">
-          <div className="flex items-center gap-2.5">
-            <span className="h-[3px] w-7 bg-accent-yellow-500" />
-            <span className="text-[13px] font-bold uppercase tracking-wide text-accent-green-500">Qui sommes-nous ?</span>
+        <section
+          className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-[clamp(64px,8vw,112px)]"
+          style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))" }}
+        >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={quiSommesNous.imageAssetId ? contentAssetUrl(quiSommesNous.imageAssetId) : STOCK_IMAGES.quiSommesNous}
+              alt=""
+              className="h-full w-full object-cover"
+            />
           </div>
-          <h2 className="mt-3.5 max-w-[700px] font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-tight text-primary-500">
-            Un service national au cœur du système éducatif guinéen
-          </h2>
-          <p className="mt-5 max-w-[760px] whitespace-pre-line text-[17.5px] leading-relaxed text-ink-600">{quiSommesNous.body}</p>
-          <Link href="/a-propos" className="mt-7 inline-flex items-center gap-2 py-3 font-bold text-secondary-500 no-underline hover:underline">
-            En savoir plus <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="h-[3px] w-7 bg-accent-yellow-500" />
+              <span className="text-[13px] font-bold uppercase tracking-wide text-accent-green-500">Qui sommes-nous ?</span>
+            </div>
+            <h2 className="mt-3.5 font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-tight text-primary-500">
+              Un service national au cœur du système éducatif guinéen
+            </h2>
+            <p className="mt-5 whitespace-pre-line text-[17.5px] leading-relaxed text-ink-600">{quiSommesNous.body}</p>
+            <div className="mt-7 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+              <div className="rounded-xl border border-surface-border p-5">
+                <h3 className="m-0 text-[17px] text-primary-500">Notre vision</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">
+                  Des établissements sûrs, fonctionnels et bien équipés pour chaque élève, sur l&apos;ensemble du territoire.
+                </p>
+              </div>
+              <div className="rounded-xl border border-surface-border p-5">
+                <h3 className="m-0 text-[17px] text-primary-500">Notre engagement</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">
+                  Qualité des ouvrages, transparence dans le suivi des travaux et durabilité du patrimoine scolaire.
+                </p>
+              </div>
+            </div>
+            <Link href="/a-propos" className="mt-7 inline-flex items-center gap-2 py-3 font-bold text-secondary-500 no-underline hover:underline">
+              En savoir plus <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </section>
       ) : null}
 
@@ -144,10 +175,16 @@ export default async function HomePage() {
               <Link
                 key={domain.href}
                 href={domain.href}
-                className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-white p-5 text-primary-500 no-underline transition hover:border-surface-border-dark hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-xl border border-surface-border bg-white text-primary-500 no-underline transition hover:border-surface-border-dark hover:shadow-md"
               >
-                <span className="text-[16.5px] font-bold leading-snug">{domain.label}</span>
-                <ArrowRight className="h-4 w-4 text-accent-green-500" />
+                <div className="relative aspect-[16/10] bg-surface-border">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={domain.image} alt="" className="h-full w-full object-cover" />
+                </div>
+                <div className="flex items-center justify-between gap-2 p-4">
+                  <span className="text-[16.5px] font-bold leading-snug">{domain.label}</span>
+                  <ArrowRight className="h-4 w-4 flex-none text-accent-green-500" />
+                </div>
               </Link>
             ))}
           </div>
@@ -167,28 +204,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-9 grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
             {previewProjects.map((project) => (
-              <Link
-                key={project.id}
-                href={`/projets/${project.id}`}
-                className="flex flex-col overflow-hidden rounded-xl border border-surface-border text-ink-500 no-underline transition hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                <div className="relative aspect-[16/10] bg-surface-border">
-                  {project.afterPhotoAssetId ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={contentAssetUrl(project.afterPhotoAssetId)} alt={project.title} className="h-full w-full object-cover" />
-                  ) : null}
-                  <span className={`absolute left-3 top-3 rounded px-2.5 py-1 text-[12.5px] font-bold ${STATUS_STYLES[project.status]}`}>
-                    {PROJECT_STATUS_LABELS[project.status]}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2.5 p-5">
-                  {project.category ? (
-                    <span className="text-[13px] font-bold uppercase tracking-wide text-accent-green-500">{project.category}</span>
-                  ) : null}
-                  <span className="text-[19px] font-bold leading-snug text-primary-500">{project.title}</span>
-                  {project.location ? <span className="text-[14.5px] text-ink-800">Localisation : {project.location}</span> : null}
-                </div>
-              </Link>
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
           <div className="mt-9 flex justify-center">
@@ -235,19 +251,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-9 grid gap-7" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
             {previewArticles.map((article) => (
-              <Link key={article.id} href={`/actualites/${article.slug}`} className="flex flex-col gap-3.5 text-ink-500 no-underline">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[10px] bg-surface-border">
-                  {article.coverAssetId ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={contentAssetUrl(article.coverAssetId)} alt={article.title} className="h-full w-full object-cover" />
-                  ) : null}
-                </div>
-                <div className="flex items-center gap-3 text-[13.5px]">
-                  {article.category ? <span className="font-bold text-secondary-500">{article.category}</span> : null}
-                  {article.publishedAt ? <span className="text-ink-800">{article.publishedAt}</span> : null}
-                </div>
-                <span className="text-[19px] font-bold leading-snug text-primary-500">{article.title}</span>
-              </Link>
+              <ArticleCard key={article.id} article={article} />
             ))}
           </div>
         </section>

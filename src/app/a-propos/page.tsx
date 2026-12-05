@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { contentAssetUrl, getSitePage, listTeamMembers } from "@/lib/api/public";
+import { STOCK_IMAGES } from "@/lib/stock-images";
 
 const GOALS = [
   "Améliorer l'accès à des infrastructures scolaires de qualité",
@@ -48,6 +50,14 @@ export default async function AProposPage() {
             </>
           ) : null}
         </div>
+        <div className="relative min-h-[360px] overflow-hidden rounded-xl bg-surface-border">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={historique?.imageAssetId ? contentAssetUrl(historique.imageAssetId) : STOCK_IMAGES.aProposBatiment}
+            alt=""
+            className="h-full w-full object-cover"
+          />
+        </div>
       </section>
 
       {visionMission?.body ? (
@@ -86,6 +96,32 @@ export default async function AProposPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl items-start gap-10 px-6 py-[clamp(56px,7vw,96px)]" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))" }}>
+        <div>
+          <h2 className="m-0 font-serif text-[clamp(26px,3vw,36px)] font-semibold text-primary-500">Ancrage institutionnel</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-600">
+            Le SNIESM est rattaché au ministère en charge de l&apos;éducation. Il travaille avec les directions centrales, les
+            inspections régionales et préfectorales, les collectivités et les partenaires techniques et financiers.
+          </p>
+        </div>
+        <div className="flex flex-col items-stretch gap-0">
+          <div className="rounded-xl bg-primary-500 px-5 py-4 text-center font-semibold text-white">
+            Ministère de l&apos;Éducation Nationale, de l&apos;ETFP et de l&apos;Alphabétisation
+          </div>
+          <span className="h-6 w-0.5 self-center bg-surface-border-dark" />
+          <div className="rounded-xl bg-secondary-500 px-5 py-4 text-center font-bold text-white">SNIESM — Direction nationale</div>
+          <span className="h-6 w-0.5 self-center bg-surface-border-dark" />
+          <div className="grid gap-2.5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}>
+            <div className="rounded-lg border border-surface-border-dark p-3 text-center text-[15px]">Services techniques</div>
+            <div className="rounded-lg border border-surface-border-dark p-3 text-center text-[15px]">Services administratifs</div>
+            <div className="rounded-lg border border-surface-border-dark p-3 text-center text-[15px]">Services opérationnels</div>
+          </div>
+          <Link href="/organisation" className="mt-5 self-start py-2 font-bold text-secondary-500 no-underline hover:underline">
+            Voir l&apos;organigramme complet →
+          </Link>
         </div>
       </section>
 
