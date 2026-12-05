@@ -19,9 +19,10 @@ const VALUES = [
 ];
 
 export default async function AProposPage() {
-  const [historique, visionMission, teamMembers] = await Promise.all([
+  const [historique, vision, engagement, teamMembers] = await Promise.all([
     getSitePage("A_PROPOS_HISTORIQUE"),
-    getSitePage("A_PROPOS_VISION_MISSION"),
+    getSitePage("VISION"),
+    getSitePage("ENGAGEMENT"),
     listTeamMembers(),
   ]);
   const director = teamMembers.find((m) => m.quote);
@@ -60,13 +61,28 @@ export default async function AProposPage() {
         </div>
       </section>
 
-      {visionMission?.body ? (
+      {vision?.body || engagement?.body ? (
         <section className="bg-primary-500 text-white">
-          <div className="mx-auto max-w-7xl px-6 py-[clamp(56px,7vw,96px)]">
-            <span className="text-[13px] font-bold uppercase tracking-wide text-accent-yellow-500">Vision et mission</span>
-            <p className="mt-3.5 max-w-[800px] whitespace-pre-line text-[17.5px] leading-relaxed text-primary-100">
-              {visionMission.body}
-            </p>
+          <div
+            className="mx-auto grid max-w-7xl gap-10 px-6 py-[clamp(56px,7vw,96px)]"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}
+          >
+            {vision?.body ? (
+              <div>
+                <span className="text-[13px] font-bold uppercase tracking-wide text-accent-yellow-500">
+                  {vision.title || "Notre vision"}
+                </span>
+                <p className="mt-3.5 whitespace-pre-line text-[17.5px] leading-relaxed text-primary-100">{vision.body}</p>
+              </div>
+            ) : null}
+            {engagement?.body ? (
+              <div>
+                <span className="text-[13px] font-bold uppercase tracking-wide text-accent-yellow-500">
+                  {engagement.title || "Notre engagement"}
+                </span>
+                <p className="mt-3.5 whitespace-pre-line text-[17.5px] leading-relaxed text-primary-100">{engagement.body}</p>
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}

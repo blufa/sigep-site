@@ -21,15 +21,19 @@ const DOMAINS = [
 ];
 
 export default async function HomePage() {
-  const [quiSommesNous, keyFigures, attributions, projects, articles, partners, teamMembers] = await Promise.all([
-    getSitePage("ACCUEIL_QUI_SOMMES_NOUS"),
-    listKeyFigures(),
-    listAttributions(),
-    listProjects(),
-    listArticles(),
-    listPartners(),
-    listTeamMembers(),
-  ]);
+  const [hero, quiSommesNous, vision, engagement, keyFigures, attributions, projects, articles, partners, teamMembers] =
+    await Promise.all([
+      getSitePage("ACCUEIL_HERO"),
+      getSitePage("ACCUEIL_QUI_SOMMES_NOUS"),
+      getSitePage("VISION"),
+      getSitePage("ENGAGEMENT"),
+      listKeyFigures(),
+      listAttributions(),
+      listProjects(),
+      listArticles(),
+      listPartners(),
+      listTeamMembers(),
+    ]);
 
   const director = teamMembers.find((m) => m.quote);
   const previewProjects = projects.slice(0, 3);
@@ -40,7 +44,11 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-primary-500 text-white">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={STOCK_IMAGES.heroHome} alt="" className="h-full w-full object-cover" />
+          <img
+            src={hero?.imageAssetId ? contentAssetUrl(hero.imageAssetId) : STOCK_IMAGES.heroHome}
+            alt=""
+            className="h-full w-full object-cover"
+          />
           <div
             className="absolute inset-0"
             style={{ background: "linear-gradient(90deg, rgba(21,74,138,.96) 0%, rgba(21,74,138,.78) 55%, rgba(21,74,138,.35) 100%)" }}
@@ -52,11 +60,11 @@ export default async function HomePage() {
             <span className="text-[13px] font-bold uppercase tracking-wide text-accent-yellow-500">Service public national</span>
           </div>
           <h1 className="mt-5 max-w-[820px] font-serif text-[clamp(34px,5.4vw,64px)] font-semibold leading-[1.08]">
-            Construire, équiper et entretenir les infrastructures scolaires pour une école de qualité
+            {hero?.title || "Construire, équiper et entretenir les infrastructures scolaires pour une école de qualité"}
           </h1>
           <p className="mt-6 max-w-[620px] text-[clamp(17px,1.7vw,20px)] leading-relaxed text-primary-100">
-            Le SNIESM planifie, réalise et suit les travaux d&apos;infrastructures et d&apos;équipements des établissements
-            scolaires de la République de Guinée, et veille à leur entretien durable.
+            {hero?.body ||
+              "Le SNIESM planifie, réalise et suit les travaux d'infrastructures et d'équipements des établissements scolaires de la République de Guinée, et veille à leur entretien durable."}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/missions" className="rounded-md bg-accent-yellow-500 px-6 py-3.5 font-bold text-primary-500 no-underline hover:bg-accent-yellow-500/90">
@@ -88,23 +96,25 @@ export default async function HomePage() {
               <span className="text-[13px] font-bold uppercase tracking-wide text-accent-green-500">Qui sommes-nous ?</span>
             </div>
             <h2 className="mt-3.5 font-serif text-[clamp(28px,3.4vw,42px)] font-semibold leading-tight text-primary-500">
-              Un service national au cœur du système éducatif guinéen
+              {quiSommesNous.title || "Un service national au cœur du système éducatif guinéen"}
             </h2>
             <p className="mt-5 whitespace-pre-line text-[17.5px] leading-relaxed text-ink-600">{quiSommesNous.body}</p>
-            <div className="mt-7 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
-              <div className="rounded-xl border border-surface-border p-5">
-                <h3 className="m-0 text-[17px] text-primary-500">Notre vision</h3>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">
-                  Des établissements sûrs, fonctionnels et bien équipés pour chaque élève, sur l&apos;ensemble du territoire.
-                </p>
+            {vision?.body || engagement?.body ? (
+              <div className="mt-7 grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+                {vision?.body ? (
+                  <div className="rounded-xl border border-surface-border p-5">
+                    <h3 className="m-0 text-[17px] text-primary-500">{vision.title || "Notre vision"}</h3>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">{vision.body}</p>
+                  </div>
+                ) : null}
+                {engagement?.body ? (
+                  <div className="rounded-xl border border-surface-border p-5">
+                    <h3 className="m-0 text-[17px] text-primary-500">{engagement.title || "Notre engagement"}</h3>
+                    <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">{engagement.body}</p>
+                  </div>
+                ) : null}
               </div>
-              <div className="rounded-xl border border-surface-border p-5">
-                <h3 className="m-0 text-[17px] text-primary-500">Notre engagement</h3>
-                <p className="mt-2 text-[15.5px] leading-relaxed text-ink-700">
-                  Qualité des ouvrages, transparence dans le suivi des travaux et durabilité du patrimoine scolaire.
-                </p>
-              </div>
-            </div>
+            ) : null}
             <Link href="/a-propos" className="mt-7 inline-flex items-center gap-2 py-3 font-bold text-secondary-500 no-underline hover:underline">
               En savoir plus <ArrowRight className="h-4 w-4" />
             </Link>

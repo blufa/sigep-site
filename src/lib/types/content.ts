@@ -20,10 +20,12 @@ export interface Attribution {
 }
 
 export type PageKey =
+  | "ACCUEIL_HERO"
   | "ACCUEIL_QUI_SOMMES_NOUS"
   | "ACCUEIL_MESSAGE_DIRECTEUR"
   | "A_PROPOS_HISTORIQUE"
-  | "A_PROPOS_VISION_MISSION"
+  | "VISION"
+  | "ENGAGEMENT"
   | "A_PROPOS_MESSAGE_DIRECTEUR"
   | "INFRASTRUCTURES_INTRO"
   | "EQUIPEMENTS_INTRO"
@@ -32,6 +34,7 @@ export type PageKey =
 
 export interface SitePage {
   pageKey: PageKey;
+  title: string | null;
   body: string;
   imageAssetId: number | null;
 }
