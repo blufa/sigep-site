@@ -56,7 +56,7 @@ export function SiteHeader({ ministryName }: { ministryName: string | null }) {
 
   return (
     <header className="sticky top-0 z-50 bg-white">
-      <div className="bg-primary-500 text-white text-[13px]">
+      <div className="hidden bg-primary-500 text-white text-[13px] lg:block">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-[7px]">
           <div className="flex min-w-0 items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
